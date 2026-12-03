@@ -146,16 +146,15 @@
     setButtons();
   }
   function detectMissions(code) {
-    // Treat every top-level async function in the Challenges section as a
-    // mission. There is deliberately no list of allowed mission names here:
-    // adding or renaming a challenge in the Python project needs no website edit.
+    // Discover every top-level async function in the Challenges section.
+    // No fixed mission-name list is needed when challenges are added or renamed.
     const markerText = '### Challenges ###';
     const marker = code.indexOf(markerText);
     if (marker < 0) {
       throw new Error('Could not find the ### Challenges ### section. Add that heading above your challenge functions, then reload the project.');
     }
     const missionPart = code.slice(marker + markerText.length);
-    const definitions = [...missionPart.matchAll(/^async[ \\t]+def[ \\t]+([A-Za-z_]\\w*)[ \\t]*\\(/gm)]
+    const definitions = [...missionPart.matchAll(/^async[ \t]+def[ \t]+([A-Za-z_]\w*)[ \t]*\(/gm)]
       .map(match => match[1])
       .filter(name => name !== 'main');
     return [...new Set(definitions)];
@@ -175,10 +174,10 @@
     const missionCalls = calls.filter(call => missionNames.includes(call[2]));
     if (missionCalls.length !== 1) {
       const found = missionCalls.map(call => call[2] + '()').join(', ') || 'none';
-      throw new Error(\`Expected exactly one mission call inside main(), but found \${missionCalls.length} (\${found}). Keep setup calls such as reset() and make sure main() calls one mission.\`);
+      throw new Error(`Expected exactly one mission call inside main(), but found ${missionCalls.length} (${found}). Keep setup calls such as reset() and make sure main() calls one mission.`);
     }
     const targetCall = missionCalls[0];
-    const replacementLine = \`\${targetCall[1]}await \${mission}()\`;
+    const replacementLine = `${targetCall[1]}await ${mission}()`;
     const replacement = mainBlock.slice(0, targetCall.index)
       + replacementLine
       + mainBlock.slice(targetCall.index + targetCall[0].length);
