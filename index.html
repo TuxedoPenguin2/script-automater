@@ -81,7 +81,6 @@
   const SERVICE = '0000fd02-0000-1000-8000-00805f9b34fb';
   const RX_UUID = '0000fd02-0001-1000-8000-00805f9b34fb';
   const TX_UUID = '0000fd02-0002-1000-8000-00805f9b34fb';
-  const DEFAULT_SLOTS = {cookie:0, chicken:1, zone_nav_1:2, seed_1:3, seed_2:4, vine:5};
   let sourceCode = '';
   let projectName = 'Main';
   let missionNames = [];
@@ -131,7 +130,7 @@
       const tdSlot = document.createElement('td');
       const slot = document.createElement('input');
       slot.type = 'number'; slot.className = 'slot'; slot.min = '0'; slot.max = '19'; slot.step = '1';
-      slot.value = DEFAULT_SLOTS[name] === undefined ? String(index) : String(DEFAULT_SLOTS[name]);
+      slot.value = String(index);
       slot.setAttribute('aria-label', `Hub slot for ${name}`);
       tdSlot.appendChild(slot);
       tr.append(tdCheck, tdName, tdSlot);
