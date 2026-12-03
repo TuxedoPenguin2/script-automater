@@ -165,15 +165,20 @@
     if (nextFunction < 0) nextFunction = sourceCode.indexOf('\nrunloop.run(main())', mainStart + 1);
     if (nextFunction < 0) throw new Error('Could not find where main() ends in the Python source.');
     const mainBlock = sourceCode.slice(mainStart, nextFunction);
-    const callPattern = /^([ \t]*)await\s+([A-Za-z_]\w*)\s*\(\s*\)\s*(?:#.*)?$/gm;
+    const callPattern = /^([ \\t]*)await\\s+([A-Za-z_]\\w*)\\s*\\(\\s*\\)\\s*(?:#.*)?$/gm;
     const calls = [...mainBlock.matchAll(callPattern)];
-    if (calls.length !== 1) {
-      throw new Error(`Expected exactly one simple await function call inside main(), but found ${calls.length}. Check main() before uploading.`);
+    // main() can contain setup calls such as await reset() as well as the
+    // mission call. Replace only the call whose function is a detected mission.
+    const missionCalls = calls.filter(call => missionNames.includes(call[2]));
+    if (missionCalls.length !== 1) {
+      const found = missionCalls.map(call => call[2] + '()').join(', ') || 'none';
+      throw new Error(`Expected exactly one mission call inside main(), but found ${missionCalls.length} (${found}). Keep setup calls such as reset() and make sure main() calls one mission.`);
     }
-    if (!missionNames.includes(calls[0][2])) {
-      throw new Error(`main() currently calls ${calls[0][2]}(), which is not a detected mission. Check main() before uploading.`);
-    }
-    const replacement = mainBlock.replace(callPattern, `${calls[0][1]}await ${mission}()`);
+    const targetCall = missionCalls[0];
+    const replacementLine = `${targetCall[1]}await ${mission}()`;
+    const replacement = mainBlock.slice(0, targetCall.index)
+      + replacementLine
+      + mainBlock.slice(targetCall.index + targetCall[0].length);
     const generated = sourceCode.slice(0, mainStart) + replacement + sourceCode.slice(nextFunction);
     if (!generated.includes(`async def ${mission}():`) || !generated.includes(`await ${mission}()`)) {
       throw new Error(`Preflight check failed for ${mission}().`);
