@@ -23,7 +23,7 @@
 <body>
 <main>
   <header class="brand">
-    <div class="mark">🤖</div>
+    <div class="mark" aria-label="SPIKE">S</div>
     <div><div class="eyebrow">LEGO SPIKE Prime · Bluetooth LE</div><h1>Challenge Uploader</h1></div>
   </header>
   <p class="subtitle">Load your <b>.llsp3</b> project, choose which mission functions to upload, assign each one a hub slot, and transfer them to your SPIKE Prime hub.</p>
@@ -37,7 +37,7 @@
 
   <section class="card">
     <h2>2 · Select missions and hub slots</h2>
-    <p class="intro">The default slots match your mapping. Tick only the missions you want to upload. Hub slots range from 0 to 19.</p>
+    <p class="intro">Your six default mission names and slots are shown below immediately. First load your .llsp3 project to activate the checkboxes and editable slot numbers. Hub slots range from 0 to 19.</p>
     <div class="toolbar">
       <label class="tiny"><input id="selectAll" type="checkbox" class="check" disabled> Select all missions</label>
       <span id="missionCount" class="pill">No missions found</span>
@@ -45,7 +45,14 @@
     <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Upload</th><th>Mission function</th><th>Hub slot</th></tr></thead>
-        <tbody id="missionRows"><tr><td colspan="3" class="tiny">Load a project to see its mission functions.</td></tr></tbody>
+        <tbody id="missionRows">
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>cookie()</code></td><td><input class="slot" type="number" value="0" disabled></td></tr>
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>chicken()</code></td><td><input class="slot" type="number" value="1" disabled></td></tr>
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>zone_nav_1()</code></td><td><input class="slot" type="number" value="2" disabled></td></tr>
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>seed_1()</code></td><td><input class="slot" type="number" value="3" disabled></td></tr>
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>seed_2()</code></td><td><input class="slot" type="number" value="4" disabled></td></tr>
+          <tr><td><input type="checkbox" class="check" disabled></td><td><code>vine()</code></td><td><input class="slot" type="number" value="5" disabled></td></tr>
+        </tbody>
       </table>
     </div>
     <div class="actions">
